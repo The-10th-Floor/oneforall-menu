@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>One For All — القائمة | Menu | Irbid</title>
 <meta name="description" content="ون فور اول — واحد للكل. القائمة الكاملة في The NST، طريق الحصن، إربد: سماشد برجر، دجاج مقلي، راب الدجاج ولودد فرايز. One For All in Irbid: the full menu and prices.">
-<link rel="canonical" href="https://oneforalljo.com/irbid/">
+<link rel="canonical" href="https://oneforalljo.com/menu/">
 <link rel="icon" href="stamp.png">
 <meta name="theme-color" content="#EF3D3D">
 <meta property="og:type" content="restaurant.menu">
 <meta property="og:title" content="One For All — القائمة | Menu">
 <meta property="og:description" content="واحد للكل — سماشد برجر في The NST، طريق الحصن، إربد.">
-<meta property="og:url" content="https://oneforalljo.com/irbid/">
+<meta property="og:url" content="https://oneforalljo.com/menu/">
 <meta property="og:image" content="https://oneforalljo.com/menu-ar.png">
 <meta property="og:locale" content="ar_JO">
 <meta property="og:locale:alternate" content="en_US">
@@ -37,7 +37,7 @@ main{flex:1;width:100%;display:flex;flex-direction:column;padding-top:env(safe-a
 .stage.settled .piece{animation:none;opacity:1;transform:translate(var(--px,0px),var(--py,0px)) scale(var(--fs,1));transition:transform .18s ease-out}
 .under{width:100%;max-width:600px;margin:0 auto;padding:12px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeup .6s ease-out 1s both}
 .under .pill{min-width:240px;text-align:center;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:26px;background:var(--cream);color:var(--red)}
-/* the text menu lives on /irbid/. This link is for screen readers and keyboards only: nothing but the card shows here */
+/* the text menu lives on the home page. This link is for screen readers and keyboards only: nothing but the card shows here */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sr:focus-visible{position:static;width:auto;height:auto;clip-path:none;display:block;text-align:center;color:var(--cream);padding:12px}
 .under a:focus-visible,.sr:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
@@ -88,10 +88,10 @@ noscript img{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
 <body>
 
 <main>
-  <a id="back" class="back" href="https://oneforalljo.com/irbid/" hidden></a>
+  <a id="back" class="back" href="https://oneforalljo.com/" hidden></a>
   <div class="awning" aria-hidden="true"></div>
   <header class="menu-head">
-    <div class="menu-brand"><a class="menu-logo" href="https://oneforalljo.com/irbid/"><img src="ofa-badge.webp" width="480" height="568" alt="One For All"></a><a class="instagram-hit" href="https://www.instagram.com/oneforall.jo" dir="ltr">@oneforall.jo</a></div>
+    <div class="menu-brand"><a class="menu-logo" href="https://oneforalljo.com/"><img src="ofa-badge.webp" width="480" height="568" alt="One For All"></a><a class="instagram-hit" href="https://www.instagram.com/oneforall.jo" dir="ltr">@oneforall.jo</a></div>
     <h1 id="menu-title">منيو</h1>
     <nav class="dock" data-lang="ar" aria-label="Language">
       <button id="btn-en" lang="en" aria-pressed="false">English</button>
@@ -103,7 +103,7 @@ noscript img{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
   </div>
   <noscript><img src="menu-ar.png" width="1300" height="1845" alt="قائمة ون فور اول"></noscript>
 
-<a id="more" class="sr" href="https://oneforalljo.com/irbid/">المنيو كنص مقروء · The full menu as text</a>
+<a id="more" class="sr" href="https://oneforalljo.com/">المنيو كنص مقروء · The full menu as text</a>
   <div class="under" id="under" hidden>
     <a id="card-link" class="pill" href="#"></a>
   </div>
@@ -208,8 +208,8 @@ const show = (l, first, remember) => {
   l = (l === 'en') ? 'en' : 'ar';
   for (const k of ['ar', 'en']) { const button = document.getElementById('btn-' + k); button.setAttribute('aria-pressed', k === l); button.hidden = k === l; }
   const more = document.getElementById('more'), card = document.getElementById('card-link');
-  more.textContent = MORE[l]; more.href = SITE + 'irbid/?lang=' + l; more.lang = l;
-  if (FROM_SITE) { const back = document.getElementById('back'); back.hidden = false; back.textContent = BACK[l]; back.lang = l; back.href = SITE + 'irbid/?lang=' + l; }
+  more.textContent = MORE[l]; more.href = SITE + '?lang=' + l; more.lang = l;
+  if (FROM_SITE) { const back = document.getElementById('back'); back.hidden = false; back.textContent = BACK[l]; back.lang = l; back.href = SITE + '?lang=' + l; }
   card.textContent = CARD[l]; card.lang = l; if (LOYALTY_URL) { card.href = LOYALTY_URL + '?lang=' + l; document.getElementById('under').hidden = false; }
   document.getElementById('menu-title').textContent = l === 'ar' ? 'منيو' : 'Menu';
   dock.dataset.lang = l;
